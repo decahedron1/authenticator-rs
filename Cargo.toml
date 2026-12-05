@@ -25,6 +25,7 @@ crypto_openssl = ["openssl", "openssl-sys"]
 crypto_nss = ["nss-rs", "pkcs11-bindings"]
 crypto_rust = ["aes", "cbc", "rand_core", "p256", "hmac"]
 gecko = ["nss-rs/gecko"]
+virtual-transport = []
 
 [target.'cfg(target_os = "linux")'.dependencies]
 libudev = "^0.2"

@@ -35,31 +35,36 @@ pub mod hid;
 
 #[cfg(all(
     any(target_os = "linux", target_os = "freebsd", target_os = "netbsd"),
-    not(test)
+    not(test),
+    not(feature = "virtual-transport"),
 ))]
 pub mod hidproto;
 
-#[cfg(all(target_os = "linux", not(test)))]
+#[cfg(all(feature = "virtual-transport"))]
+#[path = "virtual/mod.rs"]
+pub mod platform;
+
+#[cfg(all(target_os = "linux", not(test), not(feature = "virtual-transport")))]
 #[path = "linux/mod.rs"]
 pub mod platform;
 
-#[cfg(all(target_os = "freebsd", not(test)))]
+#[cfg(all(target_os = "freebsd", not(test), not(feature = "virtual-transport")))]
 #[path = "freebsd/mod.rs"]
 pub mod platform;
 
-#[cfg(all(target_os = "netbsd", not(test)))]
+#[cfg(all(target_os = "netbsd", not(test), not(feature = "virtual-transport")))]
 #[path = "netbsd/mod.rs"]
 pub mod platform;
 
-#[cfg(all(target_os = "openbsd", not(test)))]
+#[cfg(all(target_os = "openbsd", not(test), not(feature = "virtual-transport")))]
 #[path = "openbsd/mod.rs"]
 pub mod platform;
 
-#[cfg(all(target_os = "macos", not(test)))]
+#[cfg(all(target_os = "macos", not(test), not(feature = "virtual-transport")))]
 #[path = "macos/mod.rs"]
 pub mod platform;
 
-#[cfg(all(target_os = "windows", not(test)))]
+#[cfg(all(target_os = "windows", not(test), not(feature = "virtual-transport")))]
 #[path = "windows/mod.rs"]
 pub mod platform;
 
@@ -70,7 +75,8 @@ pub mod platform;
     target_os = "netbsd",
     target_os = "macos",
     target_os = "windows",
-    test
+    test,
+    feature = "virtual-transport"
 )))]
 #[path = "stub/mod.rs"]
 pub mod platform;

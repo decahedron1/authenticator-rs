@@ -20,6 +20,7 @@ macro_rules! try_or {
 
 #[cfg(all(
     not(test),
+    not(feature = "virtual-transport"),
     any(target_os = "linux", target_os = "freebsd", target_os = "openbsd")
 ))]
 pub trait Signed {
@@ -38,6 +39,7 @@ impl Signed for i32 {
 
 #[cfg(all(
     not(test),
+    not(feature = "virtual-transport"),
     any(target_os = "linux", target_os = "freebsd", target_os = "openbsd")
 ))]
 impl Signed for usize {
@@ -46,7 +48,7 @@ impl Signed for usize {
     }
 }
 
-#[cfg(all(target_os = "linux", not(test)))]
+#[cfg(all(target_os = "linux", not(test), not(feature = "virtual-transport"),))]
 pub fn from_unix_result<T: Signed>(rv: T) -> io::Result<T> {
     if rv.is_negative() {
         let errno = unsafe { *libc::__errno_location() };
@@ -56,7 +58,7 @@ pub fn from_unix_result<T: Signed>(rv: T) -> io::Result<T> {
     }
 }
 
-#[cfg(all(target_os = "freebsd", not(test)))]
+#[cfg(all(target_os = "freebsd", not(test), not(feature = "virtual-transport"),))]
 pub fn from_unix_result<T: Signed>(rv: T) -> io::Result<T> {
     if rv.is_negative() {
         let errno = unsafe { *libc::__error() };
@@ -66,7 +68,7 @@ pub fn from_unix_result<T: Signed>(rv: T) -> io::Result<T> {
     }
 }
 
-#[cfg(all(target_os = "openbsd", not(test)))]
+#[cfg(all(target_os = "openbsd", not(test), not(feature = "virtual-transport"),))]
 pub fn from_unix_result<T: Signed>(rv: T) -> io::Result<T> {
     if rv.is_negative() {
         Err(io::Error::last_os_error())
